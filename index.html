@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,">
+<title>幸运数字 · 紫微斗数 × 星座塔罗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec; --surface:#ffffff; --surface2:#fffaf0; --ink:#101a2e; --muted:#6b7280; --line:#e7dfc8;
+  --navy:#0f2040; --navy2:#162d5a; --gold:#c9a227; --gold2:#e8c766; --red:#c0392b; --teal:#0f766e;
+  --radius:18px; --shadow:0 10px 30px rgba(15,32,64,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a1122; --surface:#121e36; --surface2:#182747; --ink:#f2ead0; --muted:#a8b0c2; --line:#2a3a5f; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+a{color:var(--navy)} @media(prefers-color-scheme:dark){a{color:var(--gold2)}}
+button,select,input{font:inherit;min-height:44px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+.hero{background:var(--navy);color:#fff;border-radius:24px;padding:28px 22px 24px;position:relative;overflow:hidden}
+.hero::after{content:"✦ ✧ ★ ✦";position:absolute;right:18px;top:14px;color:var(--gold2);letter-spacing:6px;opacity:.9;font-size:14px}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:38px;line-height:1.05;margin:6px 0 10px;letter-spacing:.02em}
+.hero h1 span{color:var(--gold2)}
+.hero p{margin:0;color:#dbe4f5;max-width:680px;font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{border:1px solid rgba(255,255,255,.28);padding:6px 10px;border-radius:999px;font-size:12.5px;color:#fff;background:rgba(255,255,255,.08)}
+.layout{display:grid;grid-template-columns:380px 1fr;gap:18px;margin-top:18px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.hero h1{font-size:32px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h2{font-family:"Noto Serif SC",serif;font-size:20px;margin:0 0 6px}
+.card h3{font-size:15px;margin:18px 0 8px}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+label{font-weight:700;font-size:13.5px;display:block;margin:14px 0 6px}
+label:first-of-type{margin-top:4px}
+input,select{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;border:0;border-radius:14px;padding:13px 16px;font-weight:900;cursor:pointer}
+.btn-primary{background:var(--navy);color:#fff;margin-top:18px}
+@media(prefers-color-scheme:dark){.btn-primary{background:var(--gold);color:#111}}
+.btn-gold{background:var(--gold);color:#111}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+.country-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+@media(max-width:520px){.country-grid{grid-template-columns:repeat(3,1fr)}}
+.chip{border:1.5px solid var(--line);background:var(--surface2);border-radius:12px;padding:9px 4px;text-align:center;cursor:pointer;font-size:13px;font-weight:700;min-height:52px}
+.chip small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.chip.active{border-color:var(--gold);background:#fef3c7;color:#111;box-shadow:0 0 0 2px rgba(201,162,39,.25)}
+@media(prefers-color-scheme:dark){.chip.active{color:#111}}
+.game-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gtab{padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700;font-size:13.5px;min-height:40px}
+.gtab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.gtab.active{background:var(--gold);color:#111;border-color:var(--gold)}}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:28px 18px;text-align:center;color:var(--muted);background:var(--surface2)}
+.empty b{color:var(--ink);font-family:"Noto Serif SC",serif;font-size:18px;display:block;margin-bottom:6px}
+.result-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.pill{display:inline-block;padding:4px 9px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800}
+@media(prefers-color-scheme:dark){.pill{color:#111}}
+.balls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px;align-items:center}
+.ball{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;background:radial-gradient(circle at 32% 28%, #3a5a94, var(--navy) 62%);border:2px solid rgba(255,255,255,.7);box-shadow:0 6px 14px rgba(0,0,0,.22);animation:pop .45s both}
+.ball.bonus{background:radial-gradient(circle at 32% 28%, #e0654f, var(--red) 62%)}
+.ball.digit{border-radius:14px;width:50px;height:56px}
+.plus{font-size:22px;font-weight:900;color:var(--muted)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ball{animation:none}}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(max-width:640px){.meta{grid-template-columns:1fr 1fr}}
+.meta div{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.meta dt{font-size:11.5px;color:var(--muted);letter-spacing:.04em}.meta dd{margin:2px 0 0;font-weight:800;font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+.mini{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.mini h4{margin:0 0 6px;font-size:14px}
+.mini .big{font-family:"Noto Serif SC",serif;font-size:22px;font-weight:900;line-height:1.2}
+.mini p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.tarot{display:flex;gap:12px;align-items:center}
+.tarot-num{width:58px;height:84px;flex:0 0 auto;border-radius:10px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;text-align:center;padding:6px;border:1px solid var(--gold)}
+.tarot-num b{font-size:20px;display:block;line-height:1}.tarot-num span{font-size:10px;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px} th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top} th{color:var(--muted);font-weight:700;width:34%}
+.copybox{background:var(--navy);color:#fff;border-radius:14px;padding:14px;margin-top:14px}
+.copybox code{font-size:15px;word-break:break-all;color:#fff}
+.disclaimer{margin-top:16px;font-size:12.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.history{margin-top:14px}.history li{margin:6px 0;font-size:14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20}.toast.show{opacity:1}
+details{margin-top:12px} summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:36px}
+.num-src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.num-src span{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div style="font-size:13px;letter-spacing:.18em;color:var(--gold2);font-weight:800">ZIWEI · ASTROLOGY · TAROT</div>
+    <h1>幸运数字<br><span>命盘为你选一注</span></h1>
+    <p>输入生日与所在国家 / 地区，先排一张简版紫微命盘、看你的星座与塔罗指引，再按当地最主流的官方彩票玩法规则，生成一注可直接照着买的号码。</p>
+    <div class="badges"><span class="badge">☯ 紫微斗数 · 命宫主星</span><span class="badge">♈ 西洋星座 · 守护星</span><span class="badge">🃏 塔罗大阿卡那 · 1 张指引牌</span><span class="badge">🎟️ 10 个国家 / 地区官方玩法</span></div>
+  </header>
+
+  <div class="layout">
+    <!-- FORM -->
+    <section class="card" aria-label="输入">
+      <h2>你的出生信息</h2>
+      <p class="sub">时辰会影响紫微命宫，不知道确切时间选「午时」即可，号码仍可生成。</p>
+
+      <label for="birthDate">出生日期 *</label>
+      <input type="date" id="birthDate" value="1992-08-18" min="1930-01-01" max="2026-12-31">
+
+      <div class="grid2">
+        <div>
+          <label for="birthHour">出生时辰</label>
+          <select id="birthHour">
+            <option value="0">子时 23–01</option><option value="2">丑时 01–03</option><option value="4">寅时 03–05</option>
+            <option value="6">卯时 05–07</option><option value="8">辰时 07–09</option><option value="10">巳时 09–11</option>
+            <option value="12" selected>午时 11–13</option><option value="14">未时 13–15</option><option value="16">申时 15–17</option>
+            <option value="18">酉时 17–19</option><option value="20">戌时 19–21</option><option value="22">亥时 21–23</option>
+          </select>
+        </div>
+        <div>
+          <label for="gender">性别（紫微大限参考）</label>
+          <select id="gender"><option value="M">男</option><option value="F">女</option></select>
+        </div>
+      </div>
+
+      <label>所在国家 / 地区 *</label>
+      <div class="country-grid" id="countryGrid"></div>
+
+      <label>彩票玩法</label>
+      <div class="game-tabs" id="gameTabs"></div>
+      <p class="hint" id="gameHint"></p>
+
+      <button class="btn btn-primary" id="btnGen">✦ 生成我的幸运一注</button>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnRandomDate" type="button">换个生日试试</button>
+        <button class="btn btn-ghost" id="btnToday" type="button">用今天生日</button>
+      </div>
+      <p class="hint">号码由你的生日、时辰、命宫、星座与塔罗牌共同做种子，在所选玩法的官方选号范围内无重复抽取（特别号单独抽取）。同一生日 + 同一玩法，每次打开结果一致；点「换一注」才会变。</p>
+    </section>
+
+    <!-- RESULT -->
+    <div>
+      <section class="card" id="resultCard">
+        <div id="emptyState" class="empty"><b>还没有生成</b>左边填好生日、选好国家，点「生成我的幸运一注」，这里会出命盘解读和完整一注号码。</div>
+        <div id="resultBody" hidden>
+          <div class="result-head">
+            <div>
+              <span class="pill" id="rGamePill">—</span>
+              <h2 style="margin-top:8px" id="rTitle">你的幸运一注</h2>
+              <p class="sub" id="rSubtitle" style="margin:0"></p>
+            </div>
+            <div style="text-align:right"><div style="font-size:12px;color:var(--muted)">幸运指数</div><div style="font-family:'Noto Serif SC',serif;font-size:28px;font-weight:900" id="rLuck">—</div></div>
+          </div>
+
+          <div class="balls" id="rBalls"></div>
+          <p class="hint" id="rBallNote"></p>
+
+          <dl class="meta">
+            <div><dt>发行机构</dt><dd id="mOperator">—</dd></div>
+            <div><dt>单注价格</dt><dd id="mPrice">—</dd></div>
+            <div><dt>开奖时间</dt><dd id="mDraw">—</dd></div>
+            <div><dt>选号规则</dt><dd id="mRule">—</dd></div>
+            <div><dt>头奖说明</dt><dd id="mJackpot">—</dd></div>
+            <div><dt>官方渠道</dt><dd id="mChannel">—</dd></div>
+          </dl>
+
+          <div class="btn-row">
+            <button class="btn btn-gold" id="btnAgain" type="button">↻ 换一注</button>
+            <button class="btn btn-primary" id="btnCopy" type="button" style="margin-top:0">复制这注号码</button>
+          </div>
+
+          <div class="copybox"><div style="font-size:12px;opacity:.8;margin-bottom:4px">照着买 · 一注文本</div><code id="rCopyText">—</code></div>
+
+          <h3>这组数字从哪来？</h3>
+          <div class="num-src" id="rSources"></div>
+
+          <div class="three">
+            <article class="mini"><h4>☯ 紫微斗数</h4><div class="big" id="zMain">—</div><p id="zDesc">—</p><p id="zExtra"></p></article>
+            <article class="mini"><h4>✦ 西洋星座</h4><div class="big" id="aMain">—</div><p id="aDesc">—</p><p id="aExtra"></p></article>
+            <article class="mini"><h4>🃏 塔罗指引</h4><div class="tarot"><div class="tarot-num"><div><b id="tNum">—</b><span id="tRoman">—</span></div></div><div><div class="big" id="tMain" style="font-size:19px">—</div><p id="tDesc">—</p></div></div></article>
+          </div>
+
+          <details>
+            <summary>命盘小抄 &amp; 玩法说明（点开看）</summary>
+            <table>
+              <tr><th>命宫 / 身宫</th><td id="dMing">—</td></tr>
+              <tr><th>五行局 / 命主 / 身主</th><td id="dJu">—</td></tr>
+              <tr><th>玩法全称</th><td id="dGame">—</td></tr>
+              <tr><th>怎么才算中头奖</th><td id="dWin">—</td></tr>
+            </table>
+          </details>
+
+          <div class="history" id="historyWrap" hidden><h3>本次打开试过的号码</h3><ul id="historyList"></ul></div>
+        </div>
+      </section>
+
+      <div class="disclaimer"><strong>理性提醒：</strong>本页是把紫微、星座、塔罗做成趣味选号的娱乐工具，<strong>不预测、不保证中奖</strong>，所有彩票的中奖概率只由玩法规则决定，与生日无关。请只通过官方机构 / 官方 App / 持牌投注站购买，量力而行；多数地区须年满 18 岁（新加坡 TOTO / 4D 须 21 岁）方可投注，切勿沉迷。</div>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:18px">
+    <h2>收录的官方玩法一览</h2>
+    <p class="sub">规则按各发行机构公开玩法整理，购票前请以官方最新公告为准。</p>
+    <div id="catalog" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px"></div>
+  </section>
+</div>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+var COUNTRIES=[
+ {code:"SG",name:"新加坡",en:"Singapore",games:[
+   {id:"toto",name:"TOTO 多多",operator:"Singapore Pools",price:"S$1 / 注",draw:"周一、周四 18:30 (SGT)",main:6,mainMax:49,bonus:1,bonusMax:49,bonusLabel:"额外号码",jackpot:"Group 1 约 S$1,000,000 起，常滚存至数百万",win:"6 个正选全中得 Group 1；额外号码影响 Group 2 等级",channel:"Singapore Pools 门店 / 官方 App"},
+   {id:"4d-sg",name:"4D 万字",operator:"Singapore Pools",price:"S$1 起 / 注",draw:"周三、周六、周日 18:30",type:"digits",digits:4,jackpot:"大万头奖 S$2,000 / S$1 注",win:"4 位数字与开奖号码完全一致且顺序相同得头奖",channel:"Singapore Pools 门店 / 官方 App"}
+ ]},
+ {code:"CN",name:"中国大陆",en:"China",games:[
+   {id:"ssq",name:"双色球",operator:"中国福利彩票",price:"¥2 / 注",draw:"周二、周四、周日 21:15",main:6,mainMax:33,mainLabel:"红球",bonus:1,bonusMax:16,bonusLabel:"蓝球",jackpot:"一等奖浮动，单注最高 ¥10,000,000",win:"6 红 + 1 蓝全中得一等奖",channel:"福彩投注站 / 官方渠道"},
+   {id:"dlt",name:"超级大乐透",operator:"中国体育彩票",price:"¥2 / 注（追加 ¥3）",draw:"周一、周三、周六 21:25",main:5,mainMax:35,mainLabel:"前区",bonus:2,bonusMax:12,bonusLabel:"后区",jackpot:"一等奖浮动，追加最高可达 ¥18,000,000+",win:"5 前区 + 2 后区全中得一等奖",channel:"体彩投注站 / 官方渠道"}
+ ]},
+ {code:"HK",name:"中国香港",en:"Hong Kong",games:[
+   {id:"marksix",name:"六合彩 Mark Six",operator:"香港赛马会 HKJC",price:"HK$10 / 注",draw:"周二、周四、周六/日 21:30",main:6,mainMax:49,bonus:1,bonusMax:49,bonusLabel:"特别号码",jackpot:"头奖最低 HK$8,000,000，无上限滚存",win:"6 个正选全中得头奖；特别号码决定二、三奖",channel:"马会投注站 / 官方 App / 电话投注"}
+ ]},
+ {code:"TW",name:"中国台湾",en:"Taiwan",games:[
+   {id:"tw-lotto",name:"大乐透",operator:"台湾彩券",price:"NT$50 / 注",draw:"周二、周五 20:30",main:6,mainMax:49,bonus:1,bonusMax:49,bonusLabel:"特别号",jackpot:"头奖保证 NT$100,000,000",win:"6 码全中得头奖（特别号不计入头奖）",channel:"彩券行 / 台湾彩券 App"},
+   {id:"tw-power",name:"威力彩",operator:"台湾彩券",price:"NT$100 / 注",draw:"周一、周四 20:30",main:6,mainMax:38,mainLabel:"第一区",bonus:1,bonusMax:8,bonusLabel:"第二区",jackpot:"头奖保证 NT$200,000,000",win:"第一区 6 码 + 第二区 1 码全中得头奖",channel:"彩券行 / 台湾彩券 App"}
+ ]},
+ {code:"MY",name:"马来西亚",en:"Malaysia",games:[
+   {id:"magnum4d",name:"Magnum 4D 万字",operator:"Magnum 4D Berhad",price:"RM1 起 / 注",draw:"周三、周六、周日 19:00",type:"digits",digits:4,jackpot:"头奖 RM2,500 / RM1 注（经典玩法）",win:"4 位数字完全一致得头奖",channel:"Magnum 投注站"},
+   {id:"toto-my",name:"Sports Toto 6/58",operator:"Sports Toto Malaysia",price:"RM1 / 注",draw:"周三、周六、周日",main:6,mainMax:58,jackpot:"Jackpot 浮动滚存",win:"6 码全中得 Jackpot 1",channel:"Sports Toto 投注站"}
+ ]},
+ {code:"US",name:"美国",en:"USA",games:[
+   {id:"powerball",name:"Powerball 强力球",operator:"Multi-State Lottery (MUSL)",price:"US$2 / 注",draw:"周一、周三、周六 22:59 ET",main:5,mainMax:69,mainLabel:"白球",bonus:1,bonusMax:26,bonusLabel:"Powerball",jackpot:"起步 US$20,000,000，史上最高逾 US$2B",win:"5 白球 + Powerball 全中得头奖",channel:"各州持牌零售点 / 部分州官方 App"},
+   {id:"megamillions",name:"Mega Millions 超级百万",operator:"Mega Millions Consortium",price:"US$5 / 注（含倍数）",draw:"周二、周五 23:00 ET",main:5,mainMax:70,bonus:1,bonusMax:24,bonusLabel:"Mega Ball",jackpot:"起步 US$50,000,000（2025 新规）",win:"5 球 + Mega Ball 全中得头奖",channel:"各州持牌零售点 / 部分州官方 App"}
+ ]},
+ {code:"UK",name:"英国",en:"UK",games:[
+   {id:"uk-lotto",name:"Lotto 国家彩票",operator:"Allwyn / National Lottery",price:"£2 / 注",draw:"周三、周六 20:00 GMT",main:6,mainMax:59,bonus:1,bonusMax:59,bonusLabel:"Bonus Ball",jackpot:"头奖 £2M–£15M 级别滚存",win:"6 码全中得头奖；Bonus Ball 决定 5+Bonus 奖级",channel:"National Lottery 零售点 / 官方 App"},
+   {id:"euromillions",name:"EuroMillions 欧洲百万",operator:"National Lottery (UK)",price:"£2.50 / 注",draw:"周二、周五 20:45 GMT",main:5,mainMax:50,bonus:2,bonusMax:12,bonusLabel:"Lucky Stars",jackpot:"最高 €250,000,000 封顶滚存",win:"5 码 + 2 颗 Lucky Stars 全中得头奖",channel:"National Lottery 零售点 / 官方 App"}
+ ]},
+ {code:"JP",name:"日本",en:"Japan",games:[
+   {id:"loto6",name:"ロト6 Loto 6",operator:"日本宝くじ (Mizuho Bank)",price:"¥200 / 注",draw:"周一、周四",main:6,mainMax:43,jackpot:"一等奖约 ¥200,000,000，滚存最高 ¥600,000,000",win:"6 码全中得一等奖",channel:"宝くじ売り場 / 官方线上"},
+   {id:"loto7",name:"ロト7 Loto 7",operator:"日本宝くじ (Mizuho Bank)",price:"¥300 / 注",draw:"周五",main:7,mainMax:37,jackpot:"一等奖约 ¥600,000,000，滚存最高 ¥1,200,000,000",win:"7 码全中得一等奖",channel:"宝くじ売り場 / 官方线上"}
+ ]},
+ {code:"AU",name:"澳大利亚",en:"Australia",games:[
+   {id:"ozlotto",name:"Oz Lotto",operator:"The Lott",price:"A$1.70 起 / 注",draw:"周二 20:30 AEST",main:7,mainMax:47,jackpot:"Division 1 起步 A$3,000,000",win:"7 码全中得 Division 1",channel:"The Lott 零售点 / 官方 App"},
+   {id:"satlotto",name:"Saturday Lotto",operator:"The Lott",price:"A$1.10 起 / 注",draw:"周六 20:30 AEST",main:6,mainMax:45,jackpot:"Division 1 约 A$5,000,000（超级期更高）",win:"6 码全中得 Division 1",channel:"The Lott 零售点 / 官方 App"}
+ ]},
+ {code:"KR",name:"韩国",en:"Korea",games:[
+   {id:"kr-lotto",name:"로또 6/45 乐透",operator:"동행복권 Donghaeng Lottery",price:"₩1,000 / 注",draw:"周六 20:45 KST",main:6,mainMax:45,bonus:1,bonusMax:45,bonusLabel:"보너스 奖励号",jackpot:"一等奖浮动，常见 ₩2–3B 级别",win:"6 码全中得一等奖；奖励号决定二等奖",channel:"全国乐透销售点 / 官方线上"}
+ ]}
+];
+var BRANCH=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var STEM=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+var MAIN_STARS=["紫微","天机","太阳","武曲","天同","廉贞","天府","太阴","贪狼","巨门","天相","天梁","七杀","破军"];
+var STAR_TRAIT={"紫微":"帝星坐命，天生有主见与号召力，选号偏爱大数与中段数。","天机":"智星，反应快、点子多，幸运在奇数。","太阳":"光明星，热情大方，幸运在白天时段与阳数。","武曲":"财星，务实果断，幸运在金属色与偶数。","天同":"福星，心软好运，幸运在小号与连号。","廉贞":"次桃花星，爱憎分明，幸运在尾数 3、8。","天府":"库星，稳重能守财，幸运在中段连号。","太阴":"月星，细腻敏感，幸运在夜晚与阴数。","贪狼":"桃花欲望星，多才多艺，幸运在跨度大的组合。","巨门":"暗星，口才好、爱钻研，幸运在冷门号。","天相":"印星，公正重承诺，幸运在对称组合。","天梁":"荫星，长者缘好，幸运在尾数 1、6。","七杀":"将星，果敢冲劲足，幸运在大跨度与大号。","破军":"耗星，敢破敢立，幸运在别人不敢选的冷号。"};
+var JU=["水二局","木三局","金四局","土五局","火六局"];
+var MINGZHU=["贪狼","巨门","禄存","文曲","廉贞","武曲","破军","武曲","廉贞","文曲","禄存","巨门"]; // by year branch 子..亥 simplified
+var SHENZHU=["火星","天相","天梁","天同","文昌","天机","火星","天相","天梁","天同","文昌","天机"];
+var ZODIAC=[
+ {name:"摩羯座",en:"Capricorn",from:[12,22],to:[1,19],elem:"土象",planet:"土星",color:"深棕 / 墨绿",trait:"踏实耐力型，幸运来自坚持同一组守号。"},
+ {name:"水瓶座",en:"Aquarius",from:[1,20],to:[2,18],elem:"风象",planet:"天王星",color:"电光蓝",trait:"想法独特，幸运在冷门组合与跳号。"},
+ {name:"双鱼座",en:"Pisces",from:[2,19],to:[3,20],elem:"水象",planet:"海王星",color:"海蓝 / 薰衣草",trait:"直觉敏锐，幸运在凭感觉圈定的号码。"},
+ {name:"白羊座",en:"Aries",from:[3,21],to:[4,19],elem:"火象",planet:"火星",color:"正红",trait:"行动派，幸运在果断的第一注。"},
+ {name:"金牛座",en:"Taurus",from:[4,20],to:[5,20],elem:"土象",planet:"金星",color:"墨绿 / 金",trait:"财运星当值，幸运在生日号与纪念日号。"},
+ {name:"双子座",en:"Gemini",from:[5,21],to:[6,21],elem:"风象",planet:"水星",color:"明黄",trait:"灵活多变，幸运在双数与对子号。"},
+ {name:"巨蟹座",en:"Cancer",from:[6,22],to:[7,22],elem:"水象",planet:"月亮",color:"银白 / 珍珠",trait:"重感情，幸运在家人相关的数字。"},
+ {name:"狮子座",en:"Leo",from:[7,23],to:[8,22],elem:"火象",planet:"太阳",color:"金黄 / 橙",trait:"气场强，幸运在大号与醒目组合。"},
+ {name:"处女座",en:"Virgo",from:[8,23],to:[9,22],elem:"土象",planet:"水星",color:"藏青 / 米白",trait:"讲究逻辑，幸运在等差与规律组合。"},
+ {name:"天秤座",en:"Libra",from:[9,23],to:[10,23],elem:"风象",planet:"金星",color:"粉 / 天蓝",trait:"追求平衡，幸运在大小数均衡的组合。"},
+ {name:"天蝎座",en:"Scorpio",from:[10,24],to:[11,22],elem:"水象",planet:"冥王星",color:"酒红 / 黑",trait:"洞察力强，幸运在极端跨度组合。"},
+ {name:"射手座",en:"Sagittarius",from:[11,23],to:[12,21],elem:"火象",planet:"木星",color:"紫 / 宝蓝",trait:"乐观好运，幸运在远方与旅行相关的数字。"}
+];
+var TAROT=[
+ {n:0,r:"0",name:"愚者 The Fool",key:"新的开始",desc:"别想太多，第一注就照直觉下。"},
+ {n:1,r:"I",name:"魔术师 The Magician",key:"资源齐备",desc:"你手边的小数字会互相成全。"},
+ {n:2,r:"II",name:"女祭司 The High Priestess",key:"直觉",desc:"安静时闪过的号码值得留。"},
+ {n:3,r:"III",name:"皇后 The Empress",key:"丰盛",desc:"丰盛之牌，适合守一注温和的组合。"},
+ {n:4,r:"IV",name:"皇帝 The Emperor",key:"秩序",desc:"有规律的组合更合你今天的气场。"},
+ {n:5,r:"V",name:"教皇 The Hierophant",key:"传统",desc:"老玩法、老号码，今天反而顺。"},
+ {n:6,r:"VI",name:"恋人 The Lovers",key:"选择",desc:"两组之间选第一眼看中的那组。"},
+ {n:7,r:"VII",name:"战车 The Chariot",key:"前进",desc:"气势正盛，适合大跨度组合。"},
+ {n:8,r:"VIII",name:"力量 Strength",key:"耐心",desc:"以柔克刚，小额守号是今天的解法。"},
+ {n:9,r:"IX",name:"隐士 The Hermit",key:"独处思考",desc:"冷门号、少人选的号与你更合。"},
+ {n:10,r:"X",name:"命运之轮 Wheel of Fortune",key:"转机",desc:"转机之牌——换一注，也许就对了。"},
+ {n:11,r:"XI",name:"正义 Justice",key:"平衡",desc:"大小、奇偶均衡的组合最旺你。"},
+ {n:12,r:"XII",name:"倒吊人 The Hanged Man",key:"换角度",desc:"反着选：平时避开的号今天可用。"},
+ {n:13,r:"XIII",name:"死神 Death",key:"结束与重生",desc:"告别旧守号，换一组全新的。"},
+ {n:14,r:"XIV",name:"节制 Temperance",key:"调和",desc:"冷热搭配、中段为主最稳。"},
+ {n:15,r:"XV",name:"恶魔 The Devil",key:"克制",desc:"牌在提醒：娱乐就好，切勿加注上头。"},
+ {n:16,r:"XVI",name:"高塔 The Tower",key:"突变",desc:"突变之牌，冷号爆发的剧本归你。"},
+ {n:17,r:"XVII",name:"星星 The Star",key:"希望",desc:"最幸运的一张牌之一，星光落在中大号。"},
+ {n:18,r:"XVIII",name:"月亮 The Moon",key:"朦胧直觉",desc:"梦里、夜里出现的数字记下来。"},
+ {n:19,r:"XIX",name:"太阳 The Sun",key:"大吉",desc:"大阿卡那里最明亮的牌，今天宜出手一注。"},
+ {n:20,r:"XX",name:"审判 Judgement",key:"召唤",desc:"某个旧数字在召唤你，把它放回组合里。"},
+ {n:21,r:"XXI",name:"世界 The World",key:"圆满",desc:"圆满之牌，组合完整、首尾呼应最旺。"}
+];
+
+var state={country:"SG",gameIdx:0,round:0,last:null,history:[]};
+function $(id){return document.getElementById(id)}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pickUnique(rng,count,min,max,exclude){var set={},out=[],ex={};(exclude||[]).forEach(function(x){ex[x]=1});while(out.length<count){var v=min+Math.floor(rng()*(max-min+1));if(!set[v]&&!ex[v]){set[v]=1;out.push(v)}}return out.sort(function(a,b){return a-b})}
+function getCountry(){return COUNTRIES.filter(function(c){return c.code===state.country})[0]}
+function getGame(){return getCountry().games[state.gameIdx]}
+function zodiacOf(m,d){for(var i=0;i<ZODIAC.length;i++){var z=ZODIAC[i];var f=z.from,t=z.to;if(f[0]===t[0]){if(m===f[0]&&d>=f[1]&&d<=t[1])return z}else{if((m===f[0]&&d>=f[1])||(m===t[0]&&d<=t[1]))return z}}return ZODIAC[0]}
+
+function renderCountries(){
+  $("countryGrid").innerHTML=COUNTRIES.map(function(c){return '<button type="button" class="chip'+(c.code===state.country?' active':'')+'" data-code="'+c.code+'">'+c.name+'<small>'+c.en+'</small></button>'}).join("");
+  var chips=document.querySelectorAll(".chip");for(var i=0;i<chips.length;i++){chips[i].addEventListener("click",function(){state.country=this.getAttribute("data-code");state.gameIdx=0;state.round=0;renderCountries();renderGames();})}
+}
+function renderGames(){
+  var c=getCountry();
+  $("gameTabs").innerHTML=c.games.map(function(g,i){return '<button type="button" class="gtab'+(i===state.gameIdx?' active':'')+'" data-i="'+i+'">'+g.name+'</button>'}).join("");
+  var tabs=document.querySelectorAll(".gtab");for(var i=0;i<tabs.length;i++){tabs[i].addEventListener("click",function(){state.gameIdx=+this.getAttribute("data-i");state.round=0;renderGames();})}
+  var g=getGame();
+  $("gameHint").textContent=g.operator+" · "+g.price+" · 开奖："+g.draw;
+}
+function renderCatalog(){
+  var html="";
+  COUNTRIES.forEach(function(c){c.games.forEach(function(g){var rule=g.type==="digits"?(g.digits+" 位数字 0–9"):((g.mainLabel||"正选")+" "+g.main+" 个 · 1–"+g.mainMax+(g.bonus?" ＋ "+(g.bonusLabel||"特别号")+" "+g.bonus+" 个 · 1–"+g.bonusMax:""));html+='<div style="border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface2)"><div style="font-weight:900">'+c.name+' · '+g.name+'</div><div style="font-size:12.5px;color:var(--muted);margin-top:4px">'+g.operator+'<br>'+rule+'<br>'+g.price+' · '+g.draw+'</div></div>'})});
+  $("catalog").innerHTML=html;
+}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},1800)}
+
+function generate(){
+  var dateVal=$("birthDate").value;
+  if(!dateVal){toast("请先选出生日期");$("birthDate").focus();return}
+  var parts=dateVal.split("-");var y=+parts[0],m=+parts[1],d=+parts[2];
+  var hour=+$("birthHour").value;var gender=$("gender").value;
+  var country=getCountry(),game=getGame();
+
+  // Ziwei simplified
+  var hourBranch=Math.floor((hour+1)/2)%12;
+  var monthPalace=(2+(m-1))%12;
+  var ming=(monthPalace-hourBranch+12)%12;
+  var shen=(monthPalace+hourBranch)%12;
+  var yearBranch=((y-4)%12+12)%12;var yearStem=((y-4)%10+10)%10;
+  var ju=JU[(ming+d)%5];
+  var mainStar=MAIN_STARS[(ming+ (d%7))%14];
+  var mingZhu=MINGZHU[yearBranch],shenZhu=SHENZHU[yearBranch];
+
+  var zod=zodiacOf(m,d);
+  var seedBase=dateVal+"|"+hour+"|"+gender+"|"+country.code+"|"+game.id+"|"+state.round;
+  var rng=mulberry32(hashStr(seedBase));
+  var tarot=TAROT[Math.floor(rng()*22)];
+  var luck=68+Math.floor(rng()*31); // 68-98 entertainment score
+
+  var mainNums=[],bonusNums=[],digits=[];
+  if(game.type==="digits"){for(var i=0;i<game.digits;i++){digits.push(Math.floor(rng()*10))}}
+  else{mainNums=pickUnique(rng,game.main,1,game.mainMax,[]);if(game.bonus){bonusNums=pickUnique(rng,game.bonus,1,game.bonusMax, game.bonusMax===game.mainMax?[]:[])}}
+  // Note: for games where bonus drawn from same pool (TOTO/Mark Six), bonus may repeat main in real draws it cannot for additional? Actually additional is separate draw from remaining, so exclude main:
+  if(game.bonus && !game.type && game.bonusMax===game.mainMax && game.id!=="euromillions"){ /* regenerate bonus excluding main for same-pool games */
+    var rng2=mulberry32(hashStr(seedBase+"|bonus"));bonusNums=pickUnique(rng2,game.bonus,1,game.bonusMax,mainNums);
+  }
+
+  var isDigits=game.type==="digits";
+  var ballsHtml="";
+  if(isDigits){digits.forEach(function(v,i){ballsHtml+='<span class="ball digit" style="animation-delay:'+(i*0.09)+'s">'+v+'</span>'})}
+  else{mainNums.forEach(function(v,i){ballsHtml+='<span class="ball" style="animation-delay:'+(i*0.09)+'s">'+v+'</span>'});if(bonusNums.length){ballsHtml+='<span class="plus">+</span>';bonusNums.forEach(function(v,i){ballsHtml+='<span class="ball bonus" style="animation-delay:'+((mainNums.length+i)*0.09+0.1)+'s">'+v+'</span>'})}}
+  $("rBalls").innerHTML=ballsHtml;
+  $("emptyState").hidden=true;$("resultBody").hidden=false;
+  $("rGamePill").textContent=country.name+" · "+game.name;
+  $("rTitle").textContent=(m+"月"+d+"日生")+" · "+zod.name+"的幸运一注";
+  $("rSubtitle").textContent=STEM[yearStem]+BRANCH[yearBranch]+"年 · 命宫"+BRANCH[ming]+" · 主星"+mainStar+" · 塔罗「"+tarot.name.split(" ")[0]+"」指引";
+  $("rLuck").textContent=luck+" / 100";
+  $("rBallNote").textContent=isDigits?("4 位数字可重复，顺序即投注顺序。"):( (game.mainLabel||"正选")+" "+mainNums.length+" 个"+(bonusNums.length?(" ＋ "+(game.bonusLabel||"特别号")+" "+bonusNums.length+" 个（红色）"):"")+" · 已按从小到大排列，照抄即可。" );
+  $("mOperator").textContent=game.operator;$("mPrice").textContent=game.price;$("mDraw").textContent=game.draw;
+  $("mRule").textContent=isDigits?(game.digits+" 位 · 每位 0–9"):("1–"+game.mainMax+" 选 "+game.main+(game.bonus?("；1–"+game.bonusMax+" 选 "+game.bonus):""));
+  $("mJackpot").textContent=game.jackpot;$("mChannel").textContent=game.channel;
+  var copyText=isDigits?(game.name+": "+digits.join("")):(game.name+": "+mainNums.join(", ")+(bonusNums.length?(" + "+(game.bonusLabel||"特别号")+" "+bonusNums.join(", ")):""));
+  $("rCopyText").textContent=copyText+" ｜ "+country.name+" ｜ 生日 "+dateVal;
+  $("rSources").innerHTML=["☯ 命宫"+BRANCH[ming]+" → 种子 "+(ming+1),"★ 主星"+mainStar,"♈ "+zod.name+" · "+zod.elem+" · 守护 "+zod.planet,"🃏 塔罗 "+tarot.n+" 号 · "+tarot.key,"🎲 第 "+(state.round+1)+" 注"].map(function(s){return "<span>"+s+"</span>"}).join("");
+  $("zMain").textContent=mainStar+" 坐命 · 命宫"+BRANCH[ming];
+  $("zDesc").textContent=STAR_TRAIT[mainStar];
+  $("zExtra").textContent="身宫在"+BRANCH[shen]+"宫 · "+ju+" · 命主"+mingZhu+"、身主"+shenZhu+"（简版排盘，完整命盘需结合农历与出生地真太阳时）。";
+  $("aMain").textContent=zod.name+" "+zod.en;
+  $("aDesc").textContent=zod.trait;
+  $("aExtra").textContent=zod.elem+"星座 · 守护星 "+zod.planet+" · 幸运色 "+zod.color;
+  $("tNum").textContent=tarot.n;$("tRoman").textContent=tarot.r;
+  $("tMain").textContent=tarot.name;$("tDesc").textContent="关键词："+tarot.key+"。"+tarot.desc;
+  $("dMing").textContent="命宫 "+BRANCH[ming]+"宫（主星 "+mainStar+"）· 身宫 "+BRANCH[shen]+"宫";
+  $("dJu").textContent=ju+" · 命主 "+mingZhu+" · 身主 "+shenZhu+" · 年干支 "+STEM[yearStem]+BRANCH[yearBranch];
+  $("dGame").textContent=country.name+" — "+game.name+"（"+game.operator+"）";
+  $("dWin").textContent=game.win;
+  state.last={copyText:copyText};
+  state.history.unshift(copyText);if(state.history.length>5)state.history.pop();
+  if(state.history.length){$("historyWrap").hidden=false;$("historyList").innerHTML=state.history.map(function(h){return "<li>"+h+"</li>"}).join("")}
+  $("resultCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("btnGen").addEventListener("click",function(){state.round=0;generate()});
+$("btnAgain").addEventListener("click",function(){state.round++;generate()});
+$("btnCopy").addEventListener("click",function(){
+  if(!state.last)return;var txt=state.last.copyText;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("已复制这注号码")},function(){toast(txt)})}else{toast(txt)}
+});
+$("btnRandomDate").addEventListener("click",function(){var y=1975+Math.floor(Math.random()*35);var m=1+Math.floor(Math.random()*12);var d=1+Math.floor(Math.random()*28);$("birthDate").value=y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");toast("已换生日 "+y+"-"+m+"-"+d)});
+$("btnToday").addEventListener("click",function(){var t=new Date();var mm=String(t.getMonth()+1).padStart(2,"0");var dd=String(t.getDate()).padStart(2,"0");$("birthDate").value="1995-"+mm+"-"+dd;toast("已设为 1995 年今天的生日")});
+renderCountries();renderGames();renderCatalog();
+</script>
+</body>
+</html>
